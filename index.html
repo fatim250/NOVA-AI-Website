@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA-AI — Your Computer. Your Assistant. Your Control.</title>
+    <meta
+      name="description"
+      content="NOVA-AI brings voice interaction, autonomous task execution, context intelligence, and local privacy controls to Windows through WindowsNotch and WindowsNotchPro."
+    />
+    <meta
+      name="keywords"
+      content="NOVA-AI, WindowsNotch, WindowsNotchPro, AI desktop assistant, Windows productivity assistant, autonomous task assistant, AI-powered desktop productivity"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0A0C10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NOVA-AI" />
+    <meta property="og:title" content="NOVA-AI — Your Computer. Your Assistant. Your Control." />
+    <meta
+      property="og:description"
+      content="Privacy-conscious AI desktop assistant for Windows. Download WindowsNotch and WindowsNotchPro, explore version 4.1.0 capabilities, and join the early community."
+    />
+    <meta property="og:image" content="/src/assets/images/nova_hero_workstation_1796930491484.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NOVA-AI — Your Computer. Your Assistant. Your Control." />
+    <meta
+      name="twitter:description"
+      content="Privacy-conscious AI desktop assistant for Windows. Autonomous task execution, Task Center, voice control, and bring-your-own AI providers."
+    />
+    <meta name="twitter:image" content="/src/assets/images/nova_hero_workstation_1796930491484.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NOVA-AI",
+        "alternateName": ["NOVA-AI WindowsNotch", "NOVA-AI WindowsNotchPro"],
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "4.1.0",
+        "description": "NOVA-AI is a privacy-conscious AI desktop assistant for Windows with voice interaction, multi-step autonomous task execution, Task Center approvals, context intelligence, and bring-your-own AI provider integration.",
+        "url": "https://github.com/fatim250/NOVA-AI",
+        "codeRepository": "https://github.com/fatim250/NOVA-AI",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "description": "Community Edition available free via official GitHub Releases."
+        }
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('nova-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAFAFB] text-slate-900 dark:bg-[#0A0C10] dark:text-slate-100 antialiased selection:bg-blue-600/20 selection:text-blue-700 dark:selection:text-blue-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "NOVA-AI",
+  "description": "Official website for NOVA-AI WindowsNotch and WindowsNotchPro — Your computer. Your assistant. Your control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
