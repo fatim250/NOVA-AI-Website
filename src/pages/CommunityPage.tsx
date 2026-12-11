@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {AlertCircle, Check, ExternalLink} from 'lucide-react';
+import {PageHeader} from '../components/MotionPrimitives';
 import {SITE_CONFIG} from '../config/siteConfig';
 import type {CommunitySubmissionResponse} from '../types/nova';
 
@@ -8,7 +9,6 @@ type FormTab = 'early-access' | 'feedback' | 'feature-request';
 export function CommunityPage() {
   const [activeTab, setActiveTab] = useState<FormTab>('early-access');
 
-  // Early-access state
   const [eaName, setEaName] = useState('');
   const [eaEmail, setEaEmail] = useState('');
   const [eaEdition, setEaEdition] = useState('WindowsNotchPro');
@@ -17,7 +17,6 @@ export function CommunityPage() {
   const [eaConsent, setEaConsent] = useState(false);
   const [eaHoneypot, setEaHoneypot] = useState('');
 
-  // Feedback state
   const [fbName, setFbName] = useState('');
   const [fbEmail, setFbEmail] = useState('');
   const [fbEdition, setFbEdition] = useState('WindowsNotch');
@@ -26,7 +25,6 @@ export function CommunityPage() {
   const [fbConsent, setFbConsent] = useState(false);
   const [fbHoneypot, setFbHoneypot] = useState('');
 
-  // Feature request state
   const [frTitle, setFrTitle] = useState('');
   const [frCategory, setFrCategory] = useState('Autonomous Tasks & Task Center');
   const [frEmail, setFrEmail] = useState('');
@@ -122,39 +120,26 @@ export function CommunityPage() {
   };
 
   const inputBase =
-    'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-[#FAFAFB] dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-slate-950 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600';
+    'w-full rounded-lg border border-slate-300 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-slate-950 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500';
 
   return (
     <div>
-      {/* Header */}
-      <section className="pt-14 pb-12 lg:pt-20 lg:pb-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Early Community · Open Collaboration
-            </p>
-            <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-slate-950 dark:text-white">
-              Build NOVA-AI alongside early Windows users
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              Register for early-access release notes, share practical workflow feedback, suggest features for the v4.1.0+ roadmap, or contribute directly on GitHub. We collect only minimal information and never ask for passwords or API keys.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Early Community · Open Collaboration"
+        title="Build NOVA-AI alongside early Windows users"
+        description="Register for early-access release notes, share practical workflow feedback, suggest features for upcoming milestones, or collaborate directly on GitHub. We never collect passwords or AI provider keys."
+      />
 
-      {/* Main Two-Column Grid: Forms + GitHub Collaboration */}
-      <section className="pb-20">
+      <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left: Early Access / Feedback / Feature Request Forms */}
           <div
             id="feature-request"
-            className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B] p-6 sm:p-8 space-y-6"
+            className="lg:col-span-7 rounded-2xl nova-surface p-6 sm:p-8 space-y-6"
           >
             <div
               role="tablist"
               aria-label="Community submission forms"
-              className="flex flex-wrap gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0B0E14] p-1"
+              className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#0B0E14] p-1"
             >
               {(
                 [
@@ -169,9 +154,9 @@ export function CommunityPage() {
                   role="tab"
                   aria-selected={activeTab === tab.id}
                   onClick={() => switchTab(tab.id)}
-                  className={`rounded-md px-3 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                     activeTab === tab.id
-                      ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-xs'
+                      ? 'bg-slate-950 text-white dark:bg-blue-600 dark:text-white'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
@@ -183,14 +168,14 @@ export function CommunityPage() {
             {responseState && (
               <div
                 role="status"
-                className={`rounded-lg border p-4 text-sm flex items-start gap-3 ${
+                className={`rounded-xl border p-4 text-sm flex items-start gap-3 ${
                   responseState.ok
-                    ? 'border-blue-600/40 bg-blue-50/70 dark:bg-blue-950/30 text-slate-900 dark:text-slate-100'
-                    : 'border-red-500/40 bg-red-50/70 dark:bg-red-950/30 text-red-900 dark:text-red-200'
+                    ? 'border-blue-500/40 bg-blue-50/70 dark:bg-blue-500/10 text-slate-900 dark:text-slate-100'
+                    : 'border-red-500/40 bg-red-50/70 dark:bg-red-500/10 text-red-900 dark:text-red-200'
                 }`}
               >
                 {responseState.ok ? (
-                  <Check className="h-4 w-4 mt-0.5 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                  <Check className="h-4 w-4 mt-0.5 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                 ) : (
                   <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
                 )}
@@ -205,7 +190,6 @@ export function CommunityPage() {
               </div>
             )}
 
-            {/* Tab 1: Early Access Registration */}
             {activeTab === 'early-access' && (
               <form onSubmit={handleEarlyAccessSubmit} className="space-y-5" noValidate>
                 <div className="space-y-1">
@@ -217,7 +201,6 @@ export function CommunityPage() {
                   </p>
                 </div>
 
-                {/* Honeypot anti-spam field */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="ea-website">Website</label>
                   <input
@@ -296,7 +279,7 @@ export function CommunityPage() {
                     maxLength={400}
                     value={eaUseCase}
                     onChange={(e) => setEaUseCase(e.target.value)}
-                    placeholder="e.g., Voice notes during coding, local file organization with approval gates..."
+                    placeholder="e.g., Voice notes during coding, local file organization with approval checkpoints..."
                     className={inputBase}
                   />
                   {responseState?.fieldErrors?.primaryUseCase && (
@@ -310,9 +293,9 @@ export function CommunityPage() {
                       type="checkbox"
                       checked={eaUpdates}
                       onChange={(e) => setEaUpdates(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-700"
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-600"
                     />
-                    <span>Send occasional email notifications for official v4.1.0 releases and early previews (optional, opt-out anytime).</span>
+                    <span>Send occasional email notifications for official releases and early previews (optional, opt-out anytime).</span>
                   </label>
 
                   <label className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
@@ -321,7 +304,7 @@ export function CommunityPage() {
                       required
                       checked={eaConsent}
                       onChange={(e) => setEaConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-700"
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-600"
                     />
                     <span>
                       I consent to NOVA-AI storing this registration strictly for early community communications and never selling or sharing my email with third parties. *
@@ -335,14 +318,13 @@ export function CommunityPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-60 whitespace-nowrap"
                 >
                   {submitting ? 'Submitting...' : 'Register for early community'}
                 </button>
               </form>
             )}
 
-            {/* Tab 2: Product Feedback */}
             {activeTab === 'feedback' && (
               <form onSubmit={handleFeedbackSubmit} className="space-y-5" noValidate>
                 <div className="space-y-1">
@@ -462,7 +444,7 @@ export function CommunityPage() {
                     required
                     checked={fbConsent}
                     onChange={(e) => setFbConsent(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-700"
+                    className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-600"
                   />
                   <span>I acknowledge this feedback is stored solely for product improvement and contains no private credentials. *</span>
                 </label>
@@ -473,14 +455,13 @@ export function CommunityPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-60 whitespace-nowrap"
                 >
                   {submitting ? 'Sending...' : 'Send feedback'}
                 </button>
               </form>
             )}
 
-            {/* Tab 3: Feature Request */}
             {activeTab === 'feature-request' && (
               <form onSubmit={handleFeatureSubmit} className="space-y-5" noValidate>
                 <div className="space-y-1">
@@ -587,7 +568,7 @@ export function CommunityPage() {
                     required
                     checked={frConsent}
                     onChange={(e) => setFrConsent(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-700"
+                    className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-600"
                   />
                   <span>I consent to this suggestion being reviewed for the public NOVA-AI roadmap. *</span>
                 </label>
@@ -598,7 +579,7 @@ export function CommunityPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-60 whitespace-nowrap"
                 >
                   {submitting ? 'Submitting...' : 'Submit feature request'}
                 </button>
@@ -606,13 +587,12 @@ export function CommunityPage() {
             )}
           </div>
 
-          {/* Right: GitHub Repository, Bug Reporting, Contribution Guide */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B] p-6 sm:p-8 space-y-5">
+            <div className="rounded-2xl nova-surface p-6 sm:p-8 space-y-5">
               <h2 className="text-lg font-semibold text-slate-950 dark:text-white">
                 Official GitHub Channels
               </h2>
-              <div className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+              <div className="divide-y divide-slate-200/80 dark:divide-white/[0.07] text-sm">
                 <div className="py-3.5 first:pt-0 space-y-1">
                   <a
                     href={SITE_CONFIG.githubUrl}
@@ -660,7 +640,7 @@ export function CommunityPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B] p-6 sm:p-8 space-y-4">
+            <div className="rounded-2xl nova-surface p-6 sm:p-8 space-y-4">
               <h2 className="text-lg font-semibold text-slate-950 dark:text-white">
                 How to Contribute
               </h2>

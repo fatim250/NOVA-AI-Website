@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {Check, Copy, ExternalLink, Search} from 'lucide-react';
+import {PageHeader} from '../components/MotionPrimitives';
 import {SITE_CONFIG} from '../config/siteConfig';
 import {Link} from '../lib/router';
 
@@ -22,16 +23,16 @@ const DOC_SECTIONS: DocSection[] = [
     number: '01',
     title: 'Installation',
     summary:
-      'Download verified WindowsNotch or WindowsNotchPro packages from official GitHub Releases and verify installer integrity prior to setup.',
+      'Download verified WindowsNotch or WindowsNotchPro packages from official GitHub Releases and verify package integrity prior to setup.',
     blocks: [
       {
         heading: 'Choosing your build',
-        body: 'Download WindowsNotch if you want the streamlined top-edge voice and prompt assistant. Choose WindowsNotchPro if you rely on Task Center, multi-step autonomous execution, approval gates, and local task history.',
+        body: 'Download WindowsNotch if you want the streamlined top-edge voice and prompt assistant. Choose WindowsNotchPro if you rely on Task Center, multi-step autonomous execution, approval checkpoints, and local task history.',
       },
       {
         heading: 'Verifying SHA-256 before running setup',
-        body: 'Open Windows PowerShell in your Downloads directory and compare the file digest against the checksum published with the GitHub release.',
-        code: 'Get-FileHash -Path ".\\WindowsNotch-Setup.exe" -Algorithm SHA256',
+        body: 'Open Windows PowerShell in your Downloads directory and compare the file digest against the .sha256 file published with the GitHub release.',
+        code: 'Get-FileHash -Path ".\\NOVA-WindowsNotch-v4.1.0-win-x64.zip" -Algorithm SHA256',
       },
       {
         heading: 'Windows SmartScreen guidance',
@@ -142,12 +143,12 @@ const DOC_SECTIONS: DocSection[] = [
       'Keep WindowsNotch and WindowsNotchPro up to date safely while preserving local preferences and privacy configurations.',
     blocks: [
       {
-        heading: 'Built-in update checks (v4.1.0 target)',
+        heading: 'Built-in update checks',
         body: 'Open Settings > Updates to check official GitHub Releases for newer stable builds matching your installed edition. Release notes are shown before you confirm an upgrade.',
       },
       {
         heading: 'Manual upgrade from GitHub Releases',
-        body: 'You can always download the newest installer directly from the Download page, verify its SHA-256 hash, and install over your existing version without losing local settings.',
+        body: 'You can always download the newest release directly from the Download Center, verify its SHA-256 hash, and upgrade without losing local provider settings or privacy rules.',
       },
     ],
   },
@@ -182,49 +183,36 @@ export function DocsPage() {
 
   return (
     <div>
-      {/* Header */}
-      <section className="pt-14 pb-10 lg:pt-20 lg:pb-12 border-b border-slate-200 dark:border-slate-800/80">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Documentation · WindowsNotch & WindowsNotchPro
-              </p>
-              <h1 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-tight text-slate-950 dark:text-white">
-                Setup, privacy, and operations guide
-              </h1>
-              <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-                Practical reference documentation for installing NOVA-AI on Windows, configuring providers safely, and verifying updates.
-              </p>
-            </div>
-
-            <div className="w-full lg:w-80">
-              <label htmlFor="docs-filter" className="sr-only">
-                Filter documentation topics
-              </label>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-                  aria-hidden="true"
-                />
-                <input
-                  id="docs-filter"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Filter guides (e.g. SHA-256, Ollama, privacy)"
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#11141B] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
-                />
-              </div>
+      <PageHeader
+        kicker="Documentation · WindowsNotch & WindowsNotchPro"
+        title="Setup, privacy, and operations guide"
+        description="Reference documentation for installing NOVA-AI on Windows, configuring local or cloud AI providers, verifying checksums, and keeping builds updated."
+        actions={
+          <div className="w-full sm:w-80">
+            <label htmlFor="docs-filter" className="sr-only">
+              Filter documentation topics
+            </label>
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                id="docs-filter"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Filter guides (SHA-256, Ollama, privacy)"
+                className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-[#10141C] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
             </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* Docs Body */}
-      <section className="py-14 lg:py-16">
+      <section className="py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Sticky Table of Contents */}
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-24 space-y-6">
               <nav aria-label="Documentation chapters" className="space-y-1">
@@ -235,9 +223,9 @@ export function DocsPage() {
                   <a
                     key={sec.id}
                     href={`#${sec.id}`}
-                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#151923] hover:text-slate-950 dark:hover:text-white transition-colors"
+                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-950 dark:hover:text-white transition-colors"
                   >
-                    <span className="text-xs tabular-nums-mono text-slate-400 dark:text-slate-500">
+                    <span className="text-xs tabular-nums-mono text-blue-700 dark:text-blue-400">
                       {sec.number}
                     </span>
                     <span>{sec.title}</span>
@@ -245,10 +233,10 @@ export function DocsPage() {
                 ))}
               </nav>
 
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B] p-4 space-y-2.5 text-xs">
+              <div className="rounded-xl nova-surface p-5 space-y-2.5 text-xs">
                 <p className="font-semibold text-slate-900 dark:text-white">Need technical help?</p>
                 <p className="leading-relaxed text-slate-600 dark:text-slate-400">
-                  Report reproducible bugs on GitHub Issues or send setup questions through our contact page.
+                  Report reproducible bugs on GitHub Issues or send setup questions directly to the project team.
                 </p>
                 <div className="flex flex-col gap-1.5 pt-1">
                   <a
@@ -271,10 +259,9 @@ export function DocsPage() {
             </div>
           </aside>
 
-          {/* Right Documentation Chapters */}
           <div className="lg:col-span-9 space-y-14">
             {filteredSections.length === 0 ? (
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B] p-8 space-y-3">
+              <div className="rounded-xl nova-surface p-8 space-y-3">
                 <p className="text-base font-semibold text-slate-950 dark:text-white">
                   No documentation chapters matched &ldquo;{query}&rdquo;
                 </p>
@@ -294,10 +281,10 @@ export function DocsPage() {
                 <article
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-24 pb-12 border-b border-slate-200 dark:border-slate-800 last:border-b-0 space-y-6"
+                  className="scroll-mt-24 pb-12 border-b border-slate-200/80 dark:border-white/[0.07] last:border-b-0 space-y-6"
                 >
                   <div className="space-y-2">
-                    <span className="text-xs font-medium tabular-nums-mono text-slate-500 dark:text-slate-400">
+                    <span className="text-xs font-medium tabular-nums-mono text-blue-700 dark:text-blue-400">
                       Chapter {section.number}
                     </span>
                     <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -326,7 +313,7 @@ export function DocsPage() {
                                 className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300"
                               >
                                 <Check
-                                  className="h-4 w-4 mt-0.5 shrink-0 text-blue-700 dark:text-blue-400"
+                                  className="h-4 w-4 mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"
                                   aria-hidden="true"
                                 />
                                 <span>{pt}</span>
@@ -336,7 +323,7 @@ export function DocsPage() {
                         )}
 
                         {block.code && (
-                          <div className="mt-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B] p-4 flex items-start justify-between gap-4 max-w-3xl">
+                          <div className="mt-2 rounded-xl nova-surface p-4 flex items-start justify-between gap-4 max-w-3xl">
                             <pre className="text-xs sm:text-sm tabular-nums-mono text-slate-800 dark:text-slate-200 overflow-x-auto whitespace-pre-wrap">
                               {block.code}
                             </pre>
@@ -347,7 +334,7 @@ export function DocsPage() {
                             >
                               {copiedKey === `${section.id}-${block.heading}` ? (
                                 <>
-                                  <Check className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                                  <Check className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                                   Copied
                                 </>
                               ) : (

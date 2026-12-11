@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {ArrowRight, Check} from 'lucide-react';
+import {PageHeader, RevealSection} from '../components/MotionPrimitives';
 import {Link} from '../lib/router';
 import {DEFAULT_CLOUD_ARCHITECTURE, fetchCloudArchitectureStatus} from '../services/cloudArchitecture';
 import type {CloudArchitectureStatus} from '../types/nova';
@@ -70,34 +71,23 @@ export function PricingPage() {
 
   return (
     <div>
-      {/* Header */}
-      <section className="pt-14 pb-12 lg:pt-20 lg:pb-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Honest Availability · Zero Fake Subscriptions
-            </p>
-            <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-slate-950 dark:text-white">
-              Free local desktop software today. Transparent plans for the future.
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              NOVA-AI does not hide behind fabricated checkout pages or pretend planned cloud tiers are shipping today. Below is the exact boundary between what you can download now and what is planned for future NOVA Cloud services.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Honest Availability · Zero Fake Subscriptions"
+        title="Free local desktop software today. Transparent plans for the future."
+        description="NOVA-AI clearly separates what ships today from planned future cloud services. No fabricated checkout flows, no surprise paywalls, and permanent desktop independence."
+      />
 
       {/* Tiers Grid */}
-      <section className="pb-20">
+      <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
             {TIERS.map((tier) => (
               <article
                 key={tier.name}
-                className={`rounded-xl border p-6 sm:p-8 flex flex-col justify-between space-y-8 ${
+                className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-8 ${
                   tier.primary
-                    ? 'border-blue-700/60 dark:border-blue-500/60 bg-white dark:bg-[#11141B]'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B]'
+                    ? 'border border-blue-600/45 dark:border-blue-500/45 bg-white dark:bg-[#101520]'
+                    : 'nova-surface'
                 }`}
               >
                 <div className="space-y-5">
@@ -116,7 +106,7 @@ export function PricingPage() {
                     </h2>
                   </div>
 
-                  <div className="pb-5 border-b border-slate-200 dark:border-slate-800">
+                  <div className="pb-5 border-b border-slate-200/80 dark:border-white/[0.08]">
                     <p className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white tabular-nums-mono">
                       {tier.priceDisplay}
                     </p>
@@ -133,7 +123,7 @@ export function PricingPage() {
                     {tier.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
                         <Check
-                          className="h-4 w-4 mt-0.5 shrink-0 text-blue-700 dark:text-blue-400"
+                          className="h-4 w-4 mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"
                           aria-hidden="true"
                         />
                         <span>{feat}</span>
@@ -146,8 +136,8 @@ export function PricingPage() {
                   to={tier.ctaTo}
                   className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap ${
                     tier.primary
-                      ? 'bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white'
-                      : 'border border-slate-300 dark:border-slate-700 bg-[#FAFAFB] dark:bg-[#151A24] hover:bg-slate-100 dark:hover:bg-[#1C2230] text-slate-900 dark:text-slate-100'
+                      ? 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white'
+                      : 'border border-slate-300 dark:border-white/15 bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] text-slate-900 dark:text-slate-100'
                   }`}
                 >
                   {tier.ctaLabel}
@@ -160,39 +150,41 @@ export function PricingPage() {
       </section>
 
       {/* Future SaaS Architecture Independence Statement */}
-      <section className="border-t border-slate-200 dark:border-slate-800/80 py-20 bg-white dark:bg-[#0D1016]">
+      <section className="border-t border-slate-200/80 dark:border-white/[0.07] py-20 bg-white dark:bg-[#0B0E14]">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Future SaaS Architecture · Desktop Independence Guarantee
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-              How future NOVA Cloud services will stay separate from your desktop app
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              Our web platform is architecturally prepared for optional cloud services without coupling WindowsNotch or WindowsNotchPro to a remote backend. Local desktop operation remains permanently independent.
-            </p>
-          </div>
+          <RevealSection>
+            <div className="max-w-3xl space-y-3">
+              <p className="text-xs font-medium tracking-wide text-blue-700 dark:text-blue-400">
+                Future SaaS Architecture · Desktop Independence Guarantee
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-slate-950 dark:text-white">
+                How planned NOVA Cloud services stay separate from your Windows app
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
+                Our web architecture defines clean boundaries for optional cloud continuity without coupling WindowsNotch or WindowsNotchPro to a remote server. Local desktop operation remains permanently standalone.
+              </p>
+            </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {cloudStatus.plannedCapabilities.map((cap, idx) => (
-              <div
-                key={cap.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#FAFAFB] dark:bg-[#11141B] p-6 space-y-2.5"
-              >
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span className="tabular-nums-mono">0{idx + 1}</span>
-                  <span>{cap.availability}</span>
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {cloudStatus.plannedCapabilities.map((cap, idx) => (
+                <div
+                  key={cap.id}
+                  className="rounded-xl nova-surface p-6 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <span className="tabular-nums-mono text-blue-700 dark:text-blue-400">0{idx + 1}</span>
+                    <span>{cap.availability}</span>
+                  </div>
+                  <h3 className="text-base font-semibold text-slate-950 dark:text-white">
+                    {cap.name}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {cap.summary}
+                  </p>
                 </div>
-                <h3 className="text-base font-semibold text-slate-950 dark:text-white">
-                  {cap.name}
-                </h3>
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                  {cap.summary}
-                </p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </RevealSection>
         </div>
       </section>
     </div>

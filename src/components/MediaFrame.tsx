@@ -21,8 +21,8 @@ export function MediaFrame({
   const [failed, setFailed] = useState(false);
 
   return (
-    <figure className={`overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#11141B] ${className}`}>
-      <div className={`relative w-full overflow-hidden ${aspectClass}`}>
+    <figure className={`overflow-hidden rounded-2xl nova-surface ${className}`}>
+      <div className={`relative w-full overflow-hidden bg-slate-100 dark:bg-[#0D1119] ${aspectClass}`}>
         {!failed ? (
           <img
             src={src}
@@ -34,14 +34,14 @@ export function MediaFrame({
             className="h-full w-full object-cover transition-transform duration-500 ease-out"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-[#11141B] dark:to-[#181D27] p-8 text-center">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-[#10141C] dark:to-[#161C27] p-8 text-center">
             <Monitor className="h-8 w-8 text-slate-400 dark:text-slate-500" aria-hidden="true" />
             <p className="max-w-sm text-sm text-slate-600 dark:text-slate-400">{alt}</p>
           </div>
         )}
       </div>
       {caption && (
-        <figcaption className="border-t border-slate-200/80 dark:border-slate-800/80 px-4 py-2.5 text-xs text-slate-600 dark:text-slate-400">
+        <figcaption className="border-t border-slate-200/80 dark:border-white/[0.07] px-4 py-3 text-xs text-slate-600 dark:text-slate-400">
           {caption}
         </figcaption>
       )}

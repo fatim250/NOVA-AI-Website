@@ -15,7 +15,7 @@ function getInitialTheme(): ThemeMode {
   try {
     const stored = window.localStorage.getItem('nova-theme');
     if (stored === 'light' || stored === 'dark') return stored;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark';
   } catch {
     return 'dark';
   }

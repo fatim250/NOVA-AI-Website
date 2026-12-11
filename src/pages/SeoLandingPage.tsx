@@ -1,4 +1,5 @@
 import {ArrowRight, Check, Download} from 'lucide-react';
+import {PageHeader, RevealSection} from '../components/MotionPrimitives';
 import {Link} from '../lib/router';
 
 export type SeoTopicKey =
@@ -79,7 +80,7 @@ const SEO_TOPICS: Record<SeoTopicKey, SeoTopicContent> = {
         detail: 'See ordered task steps before execution begins, with pause and cancel controls at every stage.',
       },
       {
-        title: 'Explicit approval gates',
+        title: 'Explicit approval checkpoints',
         detail: 'Confirm or reject exact file paths and commands prior to execution.',
       },
       {
@@ -88,7 +89,7 @@ const SEO_TOPICS: Record<SeoTopicKey, SeoTopicContent> = {
       },
     ],
     honestyNote:
-      'Multi-step Task Center refinements are part of the active v4.1.0 development target for WindowsNotchPro.',
+      'Multi-step Task Center workflows are part of WindowsNotchPro, available through official GitHub Releases.',
   },
   'ai-powered-desktop-productivity': {
     kicker: 'AI-Powered Desktop Productivity · NOVA-AI',
@@ -108,7 +109,7 @@ const SEO_TOPICS: Record<SeoTopicKey, SeoTopicContent> = {
       },
       {
         title: 'Open roadmap & early community',
-        detail: 'Follow version 4.1.0 milestones publicly and submit workflow requests directly to maintainers.',
+        detail: 'Follow milestones publicly and submit workflow requests directly to maintainers.',
       },
     ],
     honestyNote:
@@ -121,81 +122,74 @@ export function SeoLandingPage({topic}: {topic: SeoTopicKey}) {
 
   return (
     <div>
-      <section className="pt-14 pb-16 lg:pt-20 lg:pb-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {content.kicker}
-            </p>
-            <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-slate-950 dark:text-white">
-              {content.headline}
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              {content.lead}
-            </p>
+      <PageHeader
+        kicker={content.kicker}
+        title={content.headline}
+        description={content.lead}
+        actions={
+          <>
+            <Link
+              to="/download"
+              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors whitespace-nowrap"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download NOVA-AI
+            </Link>
+            <Link
+              to="/features"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-white/15 px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap"
+            >
+              Explore capabilities
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </>
+        }
+      />
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+      <section className="py-16 lg:py-20 bg-white dark:bg-[#0B0E14]">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 space-y-10">
+          <RevealSection>
+            <div className="max-w-3xl space-y-3">
+              <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+                {content.whyNovaHeading}
+              </h2>
+              <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
+                {content.whyNovaBody}
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {content.highlights.map((item) => (
+                <article
+                  key={item.title}
+                  className="rounded-xl nova-surface p-6 space-y-2.5"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 mt-1 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    <h3 className="text-base font-semibold text-slate-950 dark:text-white">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {item.detail}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-8 rounded-xl nova-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
+                Scope note: {content.honestyNote}
+              </p>
               <Link
-                to="/download"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-3 text-sm font-medium text-white transition-colors whitespace-nowrap"
+                to="/docs"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download NOVA-AI
-              </Link>
-              <Link
-                to="/features"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap"
-              >
-                Explore all capabilities
+                Read documentation
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-slate-200 dark:border-slate-800/80 py-16 bg-white dark:bg-[#0D1016]">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 space-y-10">
-          <div className="max-w-3xl space-y-3">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
-              {content.whyNovaHeading}
-            </h2>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              {content.whyNovaBody}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {content.highlights.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#FAFAFB] dark:bg-[#11141B] p-6 space-y-2.5"
-              >
-                <div className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 mt-1 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-                  <h3 className="text-base font-semibold text-slate-950 dark:text-white">
-                    {item.title}
-                  </h3>
-                </div>
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                  {item.detail}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#FAFAFB] dark:bg-[#11141B] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
-              Scope note: {content.honestyNote}
-            </p>
-            <Link
-              to="/docs"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
-            >
-              Read documentation
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          </RevealSection>
         </div>
       </section>
     </div>

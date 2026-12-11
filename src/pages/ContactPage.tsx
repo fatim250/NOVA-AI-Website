@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {AlertCircle, Check, ExternalLink} from 'lucide-react';
+import {PageHeader} from '../components/MotionPrimitives';
 import {SITE_CONFIG} from '../config/siteConfig';
 import type {CommunitySubmissionResponse} from '../types/nova';
 
@@ -53,51 +54,39 @@ export function ContactPage() {
   };
 
   const inputBase =
-    'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-[#FAFAFB] dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-slate-950 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600';
+    'w-full rounded-lg border border-slate-300 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-slate-950 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500';
 
   return (
     <div>
-      {/* Header */}
-      <section className="pt-14 pb-12 lg:pt-20 lg:pb-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Contact & Support
-            </p>
-            <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-slate-950 dark:text-white">
-              Reach the NOVA-AI project team
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              Use this form for technical support questions, responsible security disclosures, partnership enquiries, or future Business Edition discussions. For public bugs and pull requests, GitHub Issues is the fastest channel.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Contact & Support"
+        title="Reach the NOVA-AI project team"
+        description="Send technical support questions, responsible security disclosures, collaboration enquiries, or future Business Edition requests. For public bugs, GitHub Issues is the fastest channel."
+      />
 
-      {/* Form & Direct Channels */}
-      <section className="pb-20">
+      <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B] p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-7 rounded-2xl nova-surface p-6 sm:p-8 space-y-6">
             <div className="space-y-1">
               <h2 className="text-lg font-semibold text-slate-950 dark:text-white">
                 Send an enquiry
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Please do not include passwords, personal AI API keys, or confidential customer records.
+                Please never include passwords, personal AI API keys, or confidential customer records.
               </p>
             </div>
 
             {result && (
               <div
                 role="status"
-                className={`rounded-lg border p-4 text-sm flex items-start gap-3 ${
+                className={`rounded-xl border p-4 text-sm flex items-start gap-3 ${
                   result.ok
-                    ? 'border-blue-600/40 bg-blue-50/70 dark:bg-blue-950/30 text-slate-900 dark:text-slate-100'
-                    : 'border-red-500/40 bg-red-50/70 dark:bg-red-950/30 text-red-900 dark:text-red-200'
+                    ? 'border-blue-500/40 bg-blue-50/70 dark:bg-blue-500/10 text-slate-900 dark:text-slate-100'
+                    : 'border-red-500/40 bg-red-50/70 dark:bg-red-500/10 text-red-900 dark:text-red-200'
                 }`}
               >
                 {result.ok ? (
-                  <Check className="h-4 w-4 mt-0.5 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                  <Check className="h-4 w-4 mt-0.5 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                 ) : (
                   <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
                 )}
@@ -225,7 +214,7 @@ export function ContactPage() {
                   required
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-700"
+                  className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-700 accent-blue-600"
                 />
                 <span>I consent to NOVA-AI using these details strictly to respond to my enquiry. *</span>
               </label>
@@ -236,7 +225,7 @@ export function ContactPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-60 whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-60 whitespace-nowrap"
               >
                 {submitting ? 'Sending...' : 'Send enquiry'}
               </button>
@@ -244,11 +233,11 @@ export function ContactPage() {
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11141B] p-6 sm:p-8 space-y-5">
+            <div className="rounded-2xl nova-surface p-6 sm:p-8 space-y-5">
               <h2 className="text-lg font-semibold text-slate-950 dark:text-white">
                 Direct project channels
               </h2>
-              <dl className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+              <dl className="divide-y divide-slate-200/80 dark:divide-white/[0.07] text-sm">
                 <div className="py-3.5 first:pt-0 space-y-1">
                   <dt className="font-medium text-slate-900 dark:text-slate-200">Official Repository</dt>
                   <dd>

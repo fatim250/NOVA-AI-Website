@@ -66,17 +66,18 @@
       (function () {
         try {
           var stored = localStorage.getItem('nova-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (stored === 'dark' || (!stored && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
+          if (stored === 'light') {
             document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
       })();
     </script>
   </head>
-  <body class="bg-[#FAFAFB] text-slate-900 dark:bg-[#0A0C10] dark:text-slate-100 antialiased selection:bg-blue-600/20 selection:text-blue-700 dark:selection:text-blue-300">
+  <body class="bg-[#F8FAFC] text-slate-900 dark:bg-[#090B10] dark:text-slate-100 antialiased selection:bg-blue-600/25 selection:text-blue-700 dark:selection:text-blue-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
